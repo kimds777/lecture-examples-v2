@@ -44,4 +44,10 @@ subprojects {
     tasks.named('test') {
         useJUnitPlatform()
     }
+
+    plugins.withId('org.springframework.boot') {
+        tasks.named('bootJar') {
+            archiveFileName = 'app.jar'
+        }
+    }
 }
