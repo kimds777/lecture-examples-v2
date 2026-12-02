@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 // Feign 프록시가 곧 ProductPort 구현체다 — 별도 어댑터(ProductHttpClient) 없이 포트를 직접 구현한다.
 // name = Eureka 전화번호부에 올라간 이름 (상대의 spring.application.name). URL 이 아니다!
 // 호출 시점마다 내장 로드밸런서가 명부에서 실제 주소를 찾아 치환한다.
-@FeignClient(name = "product-service")
+@FeignClient(name = "product-service", url = "${order.client.product-base-url:http://product-service}")
 public interface ProductFeignClient extends ProductPort {
 
     // ── 실제 HTTP 계약 (Feign 이 프록시로 구현) ──────────────────────────
