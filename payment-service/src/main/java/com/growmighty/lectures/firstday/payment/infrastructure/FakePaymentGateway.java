@@ -2,7 +2,6 @@ package com.growmighty.lectures.firstday.payment.infrastructure;
 
 import com.growmighty.lectures.firstday.payment.application.PaymentGateway;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -10,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 // Step 4의 배너 데모(@RefreshScope + @Value)와 같은 패턴.
 // config-repo 값을 바꾸고 POST /actuator/refresh 하면 "재시작 없이" 지연을 켜고 끈다.
-@RefreshScope
+
 @Component
 public class FakePaymentGateway implements PaymentGateway {
     private final AtomicLong sequence = new AtomicLong(1);
